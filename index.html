@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Hotel - Demonstração</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sistema de Gerenciamento de Hotel</h1>
+    <p>Demonstração interativa do programa em C: 5 funções + main</p>
+    <nav>
+      <a href="#demo">Demonstração</a>
+      <a href="#estruturas">Estruturas</a>
+      <a href="#codigo">Código C</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="demo">
+      <h2>Demonstração das funcionalidades</h2>
+      <div class="grade">
+        <div class="cartao">
+          <h3>1. Cadastrar hóspede</h3>
+          <label>Código <input id="h-codigo" type="number" min="1" placeholder="Ex.: 101"></label>
+          <label>Nome completo <input id="h-nome" type="text" placeholder="Ex.: Maria Souza"></label>
+          <label>CPF <input id="h-cpf" type="text" placeholder="Ex.: 11122233344"></label>
+          <label>Telefone <input id="h-fone" type="text" placeholder="Ex.: 81999999999"></label>
+          <button type="button" onclick="cadastrar()">Cadastrar</button>
+        </div>
+
+        <div class="cartao">
+          <h3>2. Consultar quartos</h3>
+          <p>Mostra os 12 quartos, o tipo, o preço e a situação de cada um.</p>
+          <button type="button" onclick="consultar()">Consultar quartos</button>
+        </div>
+
+        <div class="cartao">
+          <h3>3. Realizar reserva</h3>
+          <label>Código do hóspede <input id="r-codigo" type="number" min="1" placeholder="Ex.: 101"></label>
+          <label>Número do quarto <input id="r-quarto" type="number" placeholder="Ex.: 203"></label>
+          <label>Diárias <input id="r-diarias" type="number" min="1" placeholder="Ex.: 3"></label>
+          <button type="button" onclick="reservar()">Reservar</button>
+        </div>
+
+        <div class="cartao">
+          <h3>4. Checkout / consultar</h3>
+          <label>Operação
+            <select id="ch-op">
+              <option value="2">Consultar hospedagem</option>
+              <option value="1">Registrar checkout</option>
+            </select>
+          </label>
+          <label>Número do quarto <input id="ch-quarto" type="number" placeholder="Ex.: 203"></label>
+          <button type="button" onclick="checkout()">Executar</button>
+        </div>
+
+        <div class="cartao">
+          <h3>5. Relatório</h3>
+          <p>Reservas, finalizações, faturamento e tipo de quarto mais reservado.</p>
+          <button type="button" onclick="relatorio()">Gerar relatório</button>
+        </div>
+
+        <div class="cartao">
+          <h3>Reiniciar</h3>
+          <p>Volta ao estado inicial para começar outra apresentação.</p>
+          <button type="button" class="segundo" onclick="limpar()">Limpar dados</button>
+        </div>
+      </div>
+
+      <h2>Saída do sistema</h2>
+      <pre id="saida">Selecione uma funcionalidade acima. Dica: cadastre um hóspede antes de reservar.</pre>
+    </section>
+
+    <section id="estruturas">
+      <h2>Estruturas usadas no programa</h2>
+      <ul>
+        <li><strong>Vetor:</strong> <code>hospedes[30]</code> guarda os hóspedes; <code>preco[4]</code> guarda as diárias.</li>
+        <li><strong>Matriz:</strong> <code>tipo[3][4]</code>, <code>ocupado[3][4]</code>, <code>diarias[3][4]</code> e <code>valor[3][4]</code> representam os quartos por andar.</li>
+        <li><strong>Laços:</strong> <code>for</code> percorre hóspedes e quartos; <code>do...while</code> mantém o menu aberto.</li>
+        <li><strong>Condicionais:</strong> <code>if</code> e <code>switch</code> validam códigos, quartos e opções.</li>
+        <li><strong>Funções:</strong> cadastro, consulta, reserva, checkout/consulta e relatório, além da <code>main</code>.</li>
+      </ul>
+    </section>
+
+    <section id="codigo">
+      <h2>Código-fonte</h2>
+      <p>O arquivo avaliado é <code>hotel.c</code>, escrito apenas em C.</p>
+      <p>
+        <a href="https://github.com/willysryan10/sistema-hotel-c/blob/main/hotel.c">Ver hotel.c no GitHub</a>
+        <a href="https://github.com/willysryan10/sistema-hotel-c">Ver repositório</a>
+      </p>
+      <pre><code>gcc hotel.c -o hotel
+hotel.exe</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p> Demonstração web apenas para apresentação. O sistema avaliado é o programa em C.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
