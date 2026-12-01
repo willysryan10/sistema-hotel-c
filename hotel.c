@@ -1,3 +1,9 @@
+/*
+ * Integrantes do grupo:
+ * Ryan Willys de Amorim Gomes
+ * José Vicor Alencar
+ */
+
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
